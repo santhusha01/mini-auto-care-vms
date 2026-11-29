@@ -7,6 +7,7 @@ import Dashboard from './pages/Dashboard';
 import ModulePlaceholder from './pages/ModulePlaceholder';
 import ServicesPage from './pages/ServicesPage';
 import InventoryPage from './pages/InventoryPage';
+import JobCardsPage from './pages/JobCardsPage';
 
 export default function App() {
   return (
@@ -26,6 +27,7 @@ export default function App() {
             <Route index element={<Navigate to="/dashboard" replace />} />
             <Route path="dashboard" element={<Dashboard />} />
             <Route path="customers/*" element={<ModulePlaceholder title="Customers" owner="Dev 2" />} />
+            <Route path="/job-cards" element={<JobCardsPage/>} />
             <Route path="job-cards/*" element={<ModulePlaceholder title="Job Cards" owner="Dev 2" />} />
             <Route path="inventory/*" element={<InventoryPage />} />
             <Route path="services/*" element={<ServicesPage />} />
