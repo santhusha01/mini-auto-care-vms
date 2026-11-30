@@ -20,6 +20,9 @@ public class JobCard {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Column(unique = true, length = 50)
+    private String code;
+
     @Column(name = "customer_id", nullable = false)
     private Long customerId;
 
@@ -39,6 +42,9 @@ public class JobCard {
     @Column(columnDefinition = "TEXT")
     private String notes;
 
+    @Column(name = "created_by")
+    private Long createdBy;
+
     @OneToMany(mappedBy = "jobCard", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<JobCardServiceLine> services = new ArrayList<>();
 
@@ -49,6 +55,9 @@ public class JobCard {
     @UpdateTimestamp
     @Column(name = "updated_at")
     private LocalDateTime updatedAt;
+
+    @Column(name = "completed_at")
+    private LocalDateTime completedAt;
 
     // Helper method to keep bidirectional relationship in sync
     public void addService(JobCardServiceLine serviceLine) {
