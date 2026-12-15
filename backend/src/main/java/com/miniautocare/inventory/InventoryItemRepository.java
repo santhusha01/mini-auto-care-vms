@@ -22,6 +22,9 @@ public interface InventoryItemRepository extends JpaRepository<InventoryItem, Lo
                                @Param("lowStock") boolean lowStock,
                                Pageable pageable);
 
+    @Query("select count(i) from InventoryItem i where i.quantity <= i.reorderLevel and i.active = true")
+    long lowStockCount();
+
     @Query(value = "select nextval('item_seq')", nativeQuery = true)
     Long nextSeq();
 
